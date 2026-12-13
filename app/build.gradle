@@ -1,6 +1,11 @@
 plugins {
     id 'com.android.application'
-    id 'com.google.gms.google-services'
+}
+
+// ملف إعدادات Firebase: ينزّله المستخدم من Firebase Console ويضعه في هذا المجلد (app/)
+def hasGoogleServices = file('google-services.json').exists()
+if (hasGoogleServices) {
+    apply plugin: 'com.google.gms.google-services'
 }
 
 android {
@@ -8,14 +13,34 @@ android {
     compileSdk 34
 
     defaultConfig {
-        applicationId "com.abuyemen.plus"
+        applicationId "space.manus.yemenplus.t004373909905805" // يجب أن يطابق اسم الحزمة المسجّل في Firebase (google-services.json)
         minSdk 24
         targetSdk 34
         versionCode 1
         versionName "1.0.0"
+
+        if (!hasGoogleServices) {
+            // يسمح بإكمال البناء بدون الملف؛ التطبيق سيعرض رسالة «أضف google-services.json» ولن يعمل الدخول
+            resValue "string", "default_web_client_id", "MISSING_GOOGLE_SERVICES_JSON"
+        }
+    }
+
+    // مفتاح توقيع ثابت: يجعل بصمة SHA-1 ثابتة في كل بناء فيعمل دخول Google والتحقق بالجوال.
+    // للنشر في Google Play أنشئ مفتاح رفع خاصاً بك ولا تستخدم هذا المفتاح العلني.
+    signingConfigs {
+        stable {
+            storeFile file('klencod-stable.jks')
+            storePassword 'android'
+            keyAlias 'abuyemen'
+            keyPassword 'android'
+            storeType 'pkcs12'
+        }
     }
 
     buildTypes {
+        debug {
+            signingConfig signingConfigs.stable
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

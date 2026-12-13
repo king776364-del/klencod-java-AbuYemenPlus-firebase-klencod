@@ -5,7 +5,7 @@
 ## 1) إنشاء مشروع Firebase (من الجوال عبر المتصفح)
 1. console.firebase.google.com ← Add project.
 2. Project settings ← Add app ← Android:
-   - Package name: `com.abuyemen.plus`
+   - Package name: يجب أن يطابق `applicationId` في `app/build.gradle` (حالياً الاسم الموجود في google-services.json)
    - أضف بصمة **SHA-1** (وSHA-256) للمفتاح الذي يوقّع به Klencod الـ APK. بدونها يفشل دخول Google وتحقق الجوال.
 3. حمّل **google-services.json** وضعه في المسار: `app/google-services.json` داخل المشروع (بجانب `app/build.gradle`).
 
@@ -21,6 +21,7 @@ Firestore Database ← Create database (Production mode) ← اختر أقرب �
 ثم تبويب **Rules**: الصق محتوى ملف `firestore.rules` كاملاً واضغط Publish.
 
 ## 4) البناء
+بدون `google-services.json` ينجح البناء لكن التطبيق يعرض رسالة «أضف الملف» ولا يعمل الدخول. للتشغيل الفعلي الملف إلزامي.
 ارفع المشروع (مع google-services.json) إلى Klencod IDE وابنِ الـ APK.
 
 ## 5) سياسة الخصوصية للمتجر
@@ -33,3 +34,6 @@ Firestore Database ← Create database (Production mode) ← اختر أقرب �
 - الرسائل غير مشفّرة من طرف إلى طرف.
 - AGP 8.2.2 وJDK 17: عدّل إن كان Klencod يستخدم إصداراً آخر. Firebase BoM 33.7.0.
 - الاسم يحتوي «واتساب» وهو علامة تجارية؛ قد يرفض المتجر التطبيق به (غيّره من strings.xml).
+
+## مفتاح التوقيع والبصمة
+المشروع يتضمن مفتاحاً ثابتاً `app/klencod-stable.jks` لبناء Debug حتى لا تتغير البصمة في كل بناء. أضف بصمتيه (SHA-1 وSHA-256) في Firebase ← Project settings ← تطبيقك، ثم نزّل google-services.json الجديد واستبدله. كلمة مروره علنية (`android`)، فلا تستخدمه للنشر في المتجر.

@@ -49,4 +49,5 @@
     <string name="message_too_long">الرسالة أطول من 4000 حرف</string>
     <string name="send_failed">تعذر إرسال الرسالة</string>
     <string name="privacy_text">نجمع اسمك وبريدك أو رقم جوالك عند تسجيل الدخول، ونحفظ رسائلك داخل خدمة Firebase التابعة لـ Google لتشغيل التطبيق فقط. لا نبيع بياناتك ولا نشاركها مع جهات إعلانية. الرسائل غير مشفّرة من طرف إلى طرف. يمكنك حذف حسابك وجميع محادثاتك نهائياً من القائمة ← حذف الحساب.</string>
+    <string name="firebase_missing">لم يُضف ملف google-services.json بعد. أنشئ مشروع Firebase وضع الملف داخل مجلد app ثم أعد البناء.</string>
 </resources>

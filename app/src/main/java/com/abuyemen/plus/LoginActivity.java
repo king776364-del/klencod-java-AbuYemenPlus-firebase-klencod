@@ -19,6 +19,7 @@ import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.tasks.Task;
+import com.google.firebase.FirebaseApp;
 import com.google.firebase.FirebaseException;
 import com.google.firebase.FirebaseTooManyRequestsException;
 import com.google.firebase.auth.AuthCredential;
@@ -78,6 +79,15 @@ public class LoginActivity extends AppCompatActivity {
         status = findViewById(R.id.status);
 
         findViewById(R.id.linkPrivacy).setOnClickListener(v -> Privacy.show(this));
+
+        // بدون google-services.json لا يُهيَّأ Firebase: نعرض رسالة بدل الانهيار
+        if (FirebaseApp.getApps(this).isEmpty()) {
+            btnGoogle.setEnabled(false);
+            btnSendCode.setEnabled(false);
+            btnVerify.setEnabled(false);
+            showError(getString(R.string.firebase_missing));
+            return;
+        }
 
         btnGoogle.setOnClickListener(v -> {
             status.setVisibility(View.GONE);
