@@ -8,6 +8,15 @@ if (hasGoogleServices) {
     apply plugin: 'com.google.gms.google-services'
 }
 
+// فك مفتاح التوقيع من النص إلى ملف داخل مجلد build
+def stableKeyText = file('klencod-stable.jks.b64')
+def stableKeystore = new File(layout.buildDirectory.get().asFile, 'klencod-stable.jks')
+def hasStableKey = stableKeyText.exists()
+if (hasStableKey) {
+    stableKeystore.parentFile.mkdirs()
+    stableKeystore.bytes = java.util.Base64.getMimeDecoder().decode(stableKeyText.text)
+}
+
 android {
     namespace 'com.abuyemen.plus'
     compileSdk 34
@@ -25,21 +34,26 @@ android {
         }
     }
 
-    // مفتاح توقيع ثابت: يجعل بصمة SHA-1 ثابتة في كل بناء فيعمل دخول Google والتحقق بالجوال.
+    // مفتاح توقيع ثابت (محفوظ كنص Base64 لأن المنصة لا ترفع الملفات الثنائية) يُفكّ عند البناء.
+    // يجعل بصمة SHA-1 ثابتة في كل بناء فيعمل دخول Google والتحقق بالجوال.
     // للنشر في Google Play أنشئ مفتاح رفع خاصاً بك ولا تستخدم هذا المفتاح العلني.
-    signingConfigs {
-        stable {
-            storeFile file('klencod-stable.jks')
-            storePassword 'android'
-            keyAlias 'abuyemen'
-            keyPassword 'android'
-            storeType 'pkcs12'
+    if (hasStableKey) {
+        signingConfigs {
+            stable {
+                storeFile stableKeystore
+                storePassword 'android'
+                keyAlias 'abuyemen'
+                keyPassword 'android'
+                storeType 'pkcs12'
+            }
         }
     }
 
     buildTypes {
         debug {
-            signingConfig signingConfigs.stable
+            if (hasStableKey) {
+                signingConfig signingConfigs.stable
+            }
         }
         release {
             minifyEnabled false

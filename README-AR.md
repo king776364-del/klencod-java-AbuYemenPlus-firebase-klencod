@@ -36,4 +36,4 @@ Firestore Database ← Create database (Production mode) ← اختر أقرب �
 - الاسم يحتوي «واتساب» وهو علامة تجارية؛ قد يرفض المتجر التطبيق به (غيّره من strings.xml).
 
 ## مفتاح التوقيع والبصمة
-المشروع يتضمن مفتاحاً ثابتاً `app/klencod-stable.jks` لبناء Debug حتى لا تتغير البصمة في كل بناء. أضف بصمتيه (SHA-1 وSHA-256) في Firebase ← Project settings ← تطبيقك، ثم نزّل google-services.json الجديد واستبدله. كلمة مروره علنية (`android`)، فلا تستخدمه للنشر في المتجر.
+المشروع يتضمن مفتاحاً ثابتاً محفوظاً كنص في `app/klencod-stable.jks.b64` (يُفكّ تلقائياً أثناء البناء) لبناء Debug حتى لا تتغير البصمة في كل بناء. أضف بصمتيه (SHA-1 وSHA-256) في Firebase ← Project settings ← تطبيقك، ثم نزّل google-services.json الجديد واستبدله. كلمة مروره علنية (`android`)، فلا تستخدمه للنشر في المتجر.
