@@ -164,10 +164,10 @@ public class LoginActivity extends AppCompatActivity {
             } else {
                 setBusy(false);
                 Exception e = task.getException();
-                if (e instanceof FirebaseAuthInvalidCredentialsException) {
+                if (e instanceof FirebaseAuthInvalidCredentialsException && verificationId != null) {
                     showError(getString(R.string.code_invalid));
                 } else {
-                    showError(getString(R.string.network_error));
+                    showError(Errors.describe(this, e));
                 }
             }
         });
@@ -197,7 +197,7 @@ public class LoginActivity extends AppCompatActivity {
                 .addOnFailureListener(e -> {
                     if (isFinishing() || isDestroyed()) return;
                     setBusy(false);
-                    showError(getString(R.string.network_error));
+                    showError(Errors.describe(this, e));
                 });
     }
 
@@ -258,7 +258,7 @@ public class LoginActivity extends AppCompatActivity {
         }).addOnFailureListener(e -> {
             if (isFinishing() || isDestroyed()) return;
             setBusy(false);
-            showError(getString(R.string.network_error));
+            showError(Errors.describe(this, e));
         });
     }
 

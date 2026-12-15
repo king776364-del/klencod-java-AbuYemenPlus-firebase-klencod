@@ -50,4 +50,9 @@
     <string name="send_failed">تعذر إرسال الرسالة</string>
     <string name="privacy_text">نجمع اسمك وبريدك أو رقم جوالك عند تسجيل الدخول، ونحفظ رسائلك داخل خدمة Firebase التابعة لـ Google لتشغيل التطبيق فقط. لا نبيع بياناتك ولا نشاركها مع جهات إعلانية. الرسائل غير مشفّرة من طرف إلى طرف. يمكنك حذف حسابك وجميع محادثاتك نهائياً من القائمة ← حذف الحساب.</string>
     <string name="firebase_missing">لم يُضف ملف google-services.json بعد. أنشئ مشروع Firebase وضع الملف داخل مجلد app ثم أعد البناء.</string>
+    <string name="err_permission">قاعدة Firestore ترفض الطلب. أنشئ القاعدة وانشر ملف firestore.rules في تبويب Rules ثم اضغط Publish.</string>
+    <string name="err_db_missing">قاعدة Firestore غير موجودة. أنشئها من Firebase ← Firestore Database.</string>
+    <string name="err_unavailable">تعذر الوصول إلى قاعدة البيانات. تحقق من الإنترنت وتأكد أن Firestore أُنشئت في Firebase.</string>
+    <string name="err_auth">فشل تسجيل الدخول (%1$s). تأكد من تفعيل Google وPhone في Firebase ← Authentication.</string>
+    <string name="err_generic">حدث خطأ (%1$s)</string>
 </resources>

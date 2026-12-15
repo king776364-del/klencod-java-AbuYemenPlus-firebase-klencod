@@ -74,7 +74,7 @@ public class MainActivity extends AppCompatActivity {
                 .whereArrayContains("members", myUid)
                 .addSnapshotListener((snap, e) -> {
                     if (e != null || snap == null) {
-                        status.setText(R.string.network_error);
+                        status.setText(Errors.describe(this, e));
                         status.setVisibility(View.VISIBLE);
                         return;
                     }
@@ -139,7 +139,7 @@ public class MainActivity extends AppCompatActivity {
             }
             String otherName = doc.getString("name");
             ensureConversation(otherUid, otherName == null ? "" : otherName);
-        }).addOnFailureListener(e -> Toast.makeText(this, R.string.network_error, Toast.LENGTH_LONG).show());
+        }).addOnFailureListener(e -> Toast.makeText(this, Errors.describe(this, e), Toast.LENGTH_LONG).show());
     }
 
     private void ensureConversation(final String otherUid, final String otherName) {
@@ -167,8 +167,8 @@ public class MainActivity extends AppCompatActivity {
             data.put("updatedAt", FieldValue.serverTimestamp());
             ref.set(data).addOnSuccessListener(v -> {
                 if (!isFinishing() && !isDestroyed()) openChat(convId, otherName);
-            }).addOnFailureListener(e -> Toast.makeText(this, R.string.network_error, Toast.LENGTH_LONG).show());
-        }).addOnFailureListener(e -> Toast.makeText(this, R.string.network_error, Toast.LENGTH_LONG).show());
+            }).addOnFailureListener(e -> Toast.makeText(this, Errors.describe(this, e), Toast.LENGTH_LONG).show());
+        }).addOnFailureListener(e -> Toast.makeText(this, Errors.describe(this, e), Toast.LENGTH_LONG).show());
     }
 
     private void openChat(String id, String name) {
@@ -235,7 +235,7 @@ public class MainActivity extends AppCompatActivity {
             registration.remove();
             registration = null;
         }
-        final OnFailureListener fail = e -> deleteFailed(getString(R.string.network_error));
+        final OnFailureListener fail = e -> deleteFailed(Errors.describe(this, e));
         Fb.db().collection("conversations").whereArrayContains("members", myUid).get()
                 .addOnSuccessListener((QuerySnapshot snap) -> {
                     final List<DocumentReference> convs = new ArrayList<>();
@@ -288,7 +288,7 @@ public class MainActivity extends AppCompatActivity {
                     if (e instanceof FirebaseAuthRecentLoginRequiredException) {
                         deleteFailed(getString(R.string.delete_relogin));
                     } else {
-                        deleteFailed(getString(R.string.network_error));
+                        deleteFailed(Errors.describe(this, e));
                     }
                 })
         ).addOnFailureListener(fail);
